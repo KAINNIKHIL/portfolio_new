@@ -1,33 +1,25 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { ToastContainer } from "react-toastify";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import "react-toastify/dist/ReactToastify.css";
+import Lenis from "lenis";
 
 import App from "./App";
 import "./index.css";
 
-import Lenis from "lenis";
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
-const lenis = new Lenis();
-
-function raf(time) {
-  lenis.raf(time);
-  requestAnimationFrame(raf);
+if (!prefersReducedMotion) {
+  new Lenis({
+    autoRaf: true,
+    anchors: { offset: -64 },
+    lerp: 0.1,
+  });
 }
 
-requestAnimationFrame(raf);
-
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
     <App />
-    <ToastContainer
-  position="top-right"
-  autoClose={3000}
-  hideProgressBar={false}
-  newestOnTop
-  closeOnClick
-  pauseOnHover
-  theme="dark"
-/>
-  </React.StrictMode>
+  </StrictMode>
 );

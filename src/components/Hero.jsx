@@ -1,155 +1,131 @@
-import React from "react";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import { motion } from "framer-motion";
-
-const technologies = [
-  "React",
-  "Node.js",
-  "Express",
-  "MongoDB",
-  "PostgreSQL",
-  "Tailwind CSS",
-];
+import projects from "../data/projects";
 
 const Hero = () => {
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-20 text-white" id="home">
-      {/* Background effects */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-[40rem] w-[40rem] rounded-full bg-cyan-500/10 blur-[140px]" />
-      </div>
-
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-6 md:grid-cols-[1.1fr_0.9fr] md:gap-8 lg:px-8">
-        {/* Left: Introduction */}
+    <section id="home" className="line-b surface-bg theme-trans">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-6 pb-20 pt-32 md:grid-cols-[1.15fr_0.85fr] md:gap-16 lg:px-8 lg:pb-24 lg:pt-36">
+        {/* Left: Editorial headline (exact original tagline preserved) */}
         <motion.div
-          initial={{ opacity: 0, x: -35 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="order-1"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
         >
-          <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-4 py-2">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
-            <span className="text-sm font-medium tracking-wide text-cyan-300">
-              FULL STACK DEVELOPER
-            </span>
-          </div>
+          <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+            Noida, IN · Full-Stack Developer
+          </p>
 
-          <h1 className="text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-7xl">
-            Turning Ideas
-            <br />
-            Into{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+          <h1 className="font-serif text-[42px] leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[62px]">
+            Turning Ideas Into{" "}
+            <span className="italic text-accent theme-trans">
               Web Solutions.
             </span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-8 text-slate-400 sm:text-lg">
-            Hey, I'm{" "}
-            <span className="font-semibold text-white">Nikhil Kaintura</span>. I
+          <p className="mt-6 max-w-lg text-[15px] leading-[1.72] text-muted">
+            Hey, I&apos;m{" "}
+            <span className="font-medium text-ink">Nikhil Kaintura</span>. I
             build responsive web applications using React, Node.js, Express, and
-            databases, with a focus on useful features and clean user experiences.
+            databases, with a focus on practical features and clean user
+            experiences.
           </p>
 
-          {/* Actions */}
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-3 rounded-xl bg-cyan-400 px-6 py-3.5 font-semibold text-slate-950 transition duration-300 hover:-translate-y-1 hover:bg-cyan-300 hover:shadow-lg hover:shadow-cyan-400/20"
+              className="btn-primary inline-flex items-center gap-2 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.12em] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
-              Explore Projects
-              <span className="transition-transform group-hover:translate-x-1">
-                →
-              </span>
+              View Selected Work <span aria-hidden="true">↓</span>
             </a>
-
             <a
               href="#contact"
-              className="inline-flex items-center gap-3 rounded-xl border border-slate-700 bg-white/[0.02] px-6 py-3.5 font-semibold text-slate-200 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60 hover:text-cyan-300"
+              className="btn-outline inline-flex items-center gap-2 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.12em] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
-              Contact Me <span>↗</span>
+              Contact Me <span aria-hidden="true">↗</span>
             </a>
           </div>
 
-          {/* Technologies */}
-          <div className="mt-12">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              Technologies I Work With
-            </p>
-
-            <div className="flex max-w-xl flex-wrap gap-2.5">
-              {technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-lg border border-slate-800 bg-slate-900/70 px-3.5 py-2 text-sm text-slate-300 transition duration-300 hover:border-cyan-400/50 hover:text-cyan-300"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+          <div className="mt-11 flex flex-wrap items-center gap-x-4 gap-y-2 line-t pt-5 font-mono text-[11px] text-faint">
+            <span>MCA &apos;25</span>
+            <span aria-hidden="true">·</span>
+            <span>React · Node.js · PostgreSQL</span>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://github.com/KAINNIKHIL"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 transition-colors hover:text-[var(--accent)]"
+            >
+              github.com/KAINNIKHIL
+            </a>
           </div>
         </motion.div>
 
-        {/* Right: Developer animation, no personal photo */}
+        {/* Right: Compact Selected Work Index */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, x: 25 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.15 }}
-          className="relative order-2 mx-auto flex w-full max-w-lg items-center justify-center"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
+          className="self-end line-t pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0"
+          style={{ borderColor: "var(--line)" }}
         >
-          {/* Decorative rings */}
-          <div className="absolute h-64 w-64 rounded-full border border-cyan-400/10 sm:h-80 sm:w-80" />
-          <div className="absolute h-52 w-52 rounded-full border border-blue-400/10 sm:h-64 sm:w-64" />
-          <div className="absolute h-64 w-64 rounded-full bg-cyan-400/10 blur-[80px] sm:h-80 sm:w-80" />
-
-          {/* Animation card */}
-          <div className="relative w-full overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-slate-900/90 via-[#071426] to-[#04101f] p-4 shadow-2xl shadow-cyan-950/30 sm:p-6">
-            <div className="mb-2 flex items-center justify-between border-b border-slate-800 pb-4">
-              <div className="flex gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-              </div>
-
-              <span className="font-mono text-xs text-slate-500">
-                developer.json
-              </span>
-            </div>
-
-            <div className="relative">
-              <DotLottieReact
-                src="/Developer.lottie"
-                loop
-                autoplay
-                className="relative mx-auto aspect-square w-full max-w-md"
-              />
-            </div>
-
-            <div className="rounded-xl border border-cyan-400/10 bg-[#020B18]/80 p-4 font-mono text-xs leading-6 sm:text-sm">
-              <p className="text-slate-500">{"// A little about me"}</p>
-              <p>
-                <span className="text-cyan-300">const</span>{" "}
-                <span className="text-blue-300">developer</span> = &#123;
-              </p>
-              <p className="pl-4 text-slate-300">
-                role: <span className="text-emerald-300">"Full Stack"</span>,
-              </p>
-              <p className="pl-4 text-slate-300">
-                focus: <span className="text-emerald-300">"Building"</span>,
-              </p>
-              <p className="pl-4 text-slate-300">
-                mindset: <span className="text-emerald-300">"Keep Learning"</span>
-              </p>
-              <p className="text-cyan-300">&#125;;</p>
-            </div>
+          <div className="mb-3 flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.16em] text-faint">
+            <span>Selected Work</span>
+            <span>{String(projects.length).padStart(2, "0")} Web Apps</span>
           </div>
 
-          {/* Floating label */}
-          <div className="absolute -right-2 top-10 rounded-xl border border-cyan-400/20 bg-[#071426]/95 px-4 py-3 shadow-xl shadow-black/20 sm:-right-6">
-            <p className="text-xs text-slate-500">Currently building</p>
-            <p className="mt-1 text-sm font-semibold text-cyan-300">
-              Web Experiences ↗
-            </p>
-          </div>
+          <ul className="line-y">
+            {projects.map((project, index) => (
+              <li key={project.id} className="line-b">
+                <a
+                  href={`#project-${project.id}`}
+                  className="group flex items-baseline justify-between gap-3 py-4 transition-all hover:pl-1.5"
+                >
+                  <div>
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs text-accent theme-trans">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-[15px] font-medium text-ink transition-colors group-hover:text-[var(--accent)]">
+                        {project.title}
+                      </span>
+                    </div>
+                    <p className="mt-1 pl-7 font-mono text-[10.5px] text-faint">
+                      {project.tech.slice(0, 4).join(" · ")}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-xs text-faint transition-colors group-hover:text-[var(--accent)]"
+                  >
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+
+            <li>
+              <a
+                href="#lab"
+                className="group flex items-baseline justify-between gap-3 py-3.5 transition-all hover:pl-1.5"
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint">
+                    +
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-[var(--accent)]">
+                    Lab &amp; Experiments
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-xs text-faint transition-colors group-hover:text-[var(--accent)]"
+                >
+                  ↓
+                </span>
+              </a>
+            </li>
+          </ul>
         </motion.div>
       </div>
     </section>

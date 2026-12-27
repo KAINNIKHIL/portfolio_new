@@ -1,139 +1,153 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { HiCode, HiAcademicCap, HiTerminal } from "react-icons/hi";
-import { HiArrowUpRight } from "react-icons/hi2";
 
-const highlights = [
+const specRows = [
+  { label: "Location", value: "Noida, Uttar Pradesh" },
   {
-    icon: HiCode,
+    label: "Education",
+    value: "MCA '25 · BCA '23",
+  },
+  {
+    label: "Primary Stack",
+    value: "React · Node.js · Express · PostgreSQL · MongoDB",
+  },
+  {
+    label: "Availability",
+    value: "Open to Full-Stack / SDE roles",
+    accent: true,
+  },
+];
+
+const focusAreas = [
+  {
+    num: "01",
     title: "Full Stack Development",
     description:
-      "Building interactive interfaces and connecting them with backend APIs.",
+      "Building responsive interfaces and connecting them cleanly with backend APIs.",
   },
   {
-    icon: HiTerminal,
+    num: "02",
     title: "Backend & Databases",
     description:
-      "Working with Node.js, Express, MongoDB, and PostgreSQL.",
+      "Working with Node.js, Express, REST APIs, MongoDB, MySQL, and PostgreSQL.",
   },
   {
-    icon: HiAcademicCap,
+    num: "03",
     title: "Continuous Learning",
     description:
-      "Strengthening my development skills through practical projects.",
+      "Strengthening problem-solving and engineering fundamentals through real projects and side experiments.",
   },
 ];
 
 const About = () => {
   return (
-    <section id="about" className="relative overflow-hidden bg-slate-950 py-20 text-white lg:py-28">
-      {/* Subtle background glow */}
-      <div className="pointer-events-none absolute -top-40 right-0 -z-10 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
-
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1fr_0.9fr] lg:gap-24 lg:px-8">
-        {/* Left: Introduction */}
+    <section id="about" className="line-b surface-bg theme-trans">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-8 lg:py-24">
+        {/* Left: Intro & Resume */}
         <motion.div
-          initial={{ opacity: 0, x: -35 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7 }}
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true, amount: 0.2 }}
         >
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-10 bg-cyan-400" />
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">
-              About Me
-            </p>
-          </div>
+          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+            About
+          </p>
 
-          <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-            Developer by curiosity.
-            <span className="mt-2 block text-slate-400">
+          <h2 className="font-serif text-4xl leading-[1.08] tracking-tight text-ink sm:text-5xl">
+            Developer by curiosity.{" "}
+            <span className="italic text-accent theme-trans">
               Builder by practice.
             </span>
           </h2>
 
-          <p className="mt-7 max-w-xl text-base leading-8 text-slate-400 md:text-lg">
-            I'm Nikhil Kaintura, a Full Stack Developer with an MCA
-            background and a focus on building useful web applications.
-            I enjoy turning ideas into responsive interfaces and
-            connecting them to working backend services.
+          <p className="mt-6 max-w-xl text-[14.5px] leading-[1.72] text-muted">
+            I&apos;m Nikhil Kaintura, a Full Stack Developer based in Noida with
+            an MCA background and a focus on building useful web applications. I
+            enjoy turning ideas into responsive interfaces and connecting them
+            to reliable backend services.
           </p>
 
-          <p className="mt-5 max-w-xl text-base leading-8 text-slate-400 md:text-lg">
-            Through personal projects and internship experience, I've
-            worked with React, Node.js, Express, and databases. I'm
-            continuing to improve my problem-solving skills and learn
-            how to build maintainable applications.
+          <p className="mt-4 max-w-xl text-[14.5px] leading-[1.72] text-muted">
+            Through personal projects and my full-stack internship at Global
+            Next Consulting India Pvt Ltd, I&apos;ve worked with React, Next.js,
+            Node.js, Express, REST APIs, real-time features, and relational and
+            NoSQL databases.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-5">
+          <div className="mt-8 flex flex-wrap items-center gap-5">
             <a
               href="/resume.pdf"
-              download
-              className="group inline-flex items-center gap-3 rounded-xl bg-cyan-400 px-6 py-3.5 font-semibold text-slate-950 transition duration-300 hover:-translate-y-1 hover:bg-cyan-300 hover:shadow-lg hover:shadow-cyan-400/15"
+              download="Nikhil_Kaintura_Resume.pdf"
+              className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
-              Download Resume
-              <HiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Download Resume <span aria-hidden="true">↗</span>
             </a>
 
             <a
               href="#projects"
-              className="text-sm font-medium text-slate-300 transition hover:text-cyan-300"
+              className="font-mono text-xs uppercase tracking-[0.12em] text-muted underline underline-offset-4 transition-colors hover:text-[var(--accent)]"
             >
-              Explore my work →
+              Selected Work →
             </a>
           </div>
         </motion.div>
 
-        {/* Right: Areas of focus */}
+        {/* Right: Spec Sheet & Core Focus */}
         <motion.div
-          initial={{ opacity: 0, x: 35 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08 }}
           viewport={{ once: true, amount: 0.2 }}
-          className="relative"
+          className="space-y-9"
         >
-          <div className="absolute -inset-3 rounded-3xl bg-cyan-400/[0.03] blur-xl" />
-
-          <div className="relative space-y-4">
-            {highlights.map((item, index) => {
-              const Icon = item.icon;
-
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: index * 0.12 }}
-                  viewport={{ once: true }}
-                  className="group flex gap-5 rounded-2xl border border-slate-800/90 bg-[#071426]/90 p-5 transition duration-300 hover:border-cyan-400/30 hover:bg-[#0A192C] sm:p-6"
+          <dl className="line-y">
+            {specRows.map((row, idx) => (
+              <div
+                key={row.label}
+                className={`flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-baseline ${
+                  idx < specRows.length - 1 ? "line-b" : ""
+                }`}
+              >
+                <dt className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint">
+                  {row.label}
+                </dt>
+                <dd
+                  className={`text-[13.5px] font-medium sm:text-right ${
+                    row.accent ? "text-accent theme-trans" : "text-ink"
+                  }`}
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-400/15 bg-cyan-400/[0.07] text-xl text-cyan-300 transition group-hover:border-cyan-400/30 group-hover:bg-cyan-400/10">
-                    <Icon />
-                  </div>
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
+          <div>
+            <p className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-faint">
+              Core Focus
+            </p>
+            <div className="line-y">
+              {focusAreas.map((item, idx) => (
+                <div
+                  key={item.num}
+                  className={`flex gap-4 py-4 ${
+                    idx < focusAreas.length - 1 ? "line-b" : ""
+                  }`}
+                >
+                  <span className="pt-0.5 font-mono text-xs text-accent theme-trans">
+                    {item.num}
+                  </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-100">
+                    <h3 className="text-[14px] font-semibold text-ink">
                       {item.title}
                     </h3>
-
-                    <p className="mt-2 text-sm leading-6 text-slate-400 sm:text-base">
+                    <p className="mt-1 text-[13px] leading-6 text-muted">
                       {item.description}
                     </p>
                   </div>
-
-                  <HiArrowUpRight className="ml-auto hidden shrink-0 text-slate-600 transition group-hover:text-cyan-300 sm:block" />
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Education note */}
-          <div className="mt-5 flex items-center gap-3 px-2 text-sm text-slate-500">
-            <HiAcademicCap className="text-lg text-cyan-400" />
-            <span>BCA · MCA</span>
-            <span className="text-slate-700">/</span>
-            <span>Learning through building</span>
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>

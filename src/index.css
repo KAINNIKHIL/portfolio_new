@@ -1,27 +1,219 @@
 @import "tailwindcss";
 
-* {
-  transition-property:
-    color,
-    background-color,
-    border-color,
-    transform,
-    opacity;
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
+/* =====================================================================
+   Theme Tokens — Matte Graphite Dark (default) & Warm Editorial Light
+===================================================================== */
+:root,
+html[data-theme="dark"] {
+  --bg: #0f0f11;
+  --bg-alt: #151518;
+  --frame-bg: #1b1b1f;
+  --ink: #f3f0e8;
+  --ink-muted: rgba(243, 240, 232, 0.65);
+  --ink-faint: rgba(243, 240, 232, 0.5);
+  --line: rgba(243, 240, 232, 0.14);
+  --line-strong: rgba(243, 240, 232, 0.28);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --danger: #f87171;
+  --btn-hover-ink: #0f0f11;
 }
 
-body {
-  background: #020617;
-  color: white;
-  font-family: "Inter", sans-serif;
-  overflow-x: hidden;
+html[data-theme="light"] {
+  --bg: #f5f2eb;
+  --bg-alt: #eae5da;
+  --frame-bg: #e5dfd2;
+  --ink: #141413;
+  --ink-muted: rgba(20, 20, 19, 0.7);
+  --ink-faint: rgba(20, 20, 19, 0.55);
+  --line: rgba(20, 20, 19, 0.15);
+  --line-strong: rgba(20, 20, 19, 0.3);
+  --accent: #1e3a8a;
+  --accent-soft: rgba(30, 58, 138, 0.08);
+  --danger: #b91c1c;
+  --btn-hover-ink: #f5f2eb;
 }
 
-/* Smooth selection color */
-::selection {
-  background: #22d3ee;
-  color: #020617;
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.22s ease,
+      color 0.22s ease;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--btn-hover-ink);
+  }
+}
+
+/* Sharp editorial utility classes driven by CSS variables */
+.surface-bg {
+  background-color: var(--bg);
+}
+
+.surface-alt {
+  background-color: var(--bg-alt);
+}
+
+.surface-frame {
+  background-color: var(--frame-bg);
+}
+
+.text-ink {
+  color: var(--ink);
+}
+
+.text-muted {
+  color: var(--ink-muted);
+}
+
+.text-faint {
+  color: var(--ink-faint);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.bg-accent-soft {
+  background-color: var(--accent-soft);
+}
+
+.line-b {
+  border-bottom: 1px solid var(--line);
+}
+
+.line-t {
+  border-top: 1px solid var(--line);
+}
+
+.line-y {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.line-all {
+  border: 1px solid var(--line);
+}
+
+.line-strong {
+  border: 1px solid var(--line-strong);
+}
+
+.theme-trans {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-hover-ink);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ed-input {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  color: var(--ink);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+
+.ed-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.ed-input:focus {
+  border-color: var(--accent);
+}
+
+/* Override react-toastify to match sharp editorial theme */
+.Toastify__toast {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 1px solid var(--line-strong) !important;
+  background-color: var(--bg-alt) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.75rem !important;
+}
+
+.Toastify__progress-bar {
+  background: var(--accent) !important;
+}
+
+.Toastify__close-button {
+  color: var(--ink-muted) !important;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
 }
